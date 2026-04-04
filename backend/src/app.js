@@ -61,7 +61,9 @@ app.use("/api/policies", policyRoutes);
 app.use("/api/claims", claimRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/premium", premiumRoutes);
-
+app.get("/", (req, res) => {
+  res.send("InsurGo API is running 🚀");
+});
 // ─── Error Handling ───────────────────────────────────────
 app.use(notFound);
 app.use(errorHandler);

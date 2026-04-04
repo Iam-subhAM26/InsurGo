@@ -91,9 +91,6 @@ const Dashboard = () => {
             <div>
               <h1 className="text-3xl font-display font-bold mb-1">Welcome back, {firstName} 👋</h1>
               <p className="text-muted-foreground">Your protection overview for this week.</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                ML pipeline: {mlOnline === null ? "checking..." : mlOnline ? "online" : "degraded"}
-              </p>
             </div>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={checkLive} disabled={liveChecking}>
@@ -210,11 +207,6 @@ const Dashboard = () => {
                         <p className="text-sm text-muted-foreground">
                           ₹{policy.dynamicPremium ?? policy.weeklyPremium}/week • Expires {new Date(policy.endDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                         </p>
-                        {policy.mlDecision?.modelVersion ? (
-                          <p className="text-xs text-muted-foreground mt-1">
-                            Model: {policy.mlDecision.modelVersion}
-                          </p>
-                        ) : null}
                       </div>
                       <Link to="/pricing">
                         <Button variant="outline" className="w-full justify-between" size="sm">

@@ -2,7 +2,7 @@ const axios = require("axios");
 const logger = require("../config/logger");
 
 const ML_SERVICE_URL =
-  process.env.ML_SERVICE_URL || "http://localhost:8000/insurance-decision";
+  process.env.ML_SERVICE_URL || "https://insurgo-models.onrender.com/insurance-decision";
 const ML_HEALTH_URL = process.env.ML_HEALTH_URL || new URL("/health", ML_SERVICE_URL).toString();
 const ML_TIMEOUT_MS = parseInt(process.env.ML_SERVICE_TIMEOUT_MS || "4000", 10);
 const ML_MODEL_VERSION = process.env.ML_MODEL_VERSION || "premium_model1B.pkl";
